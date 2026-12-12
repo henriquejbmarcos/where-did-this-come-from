@@ -216,7 +216,7 @@ body:not(.ov) .tile.off{opacity:0}
   function rectOf(id){if(id==='all')return{x:0,y:-2600,w:24500,h:8300};const el=document.getElementById(id);let x=0,y=0,e=el;while(e&&e!==world){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
   function place(r,dur){const vw=innerWidth,vh=innerHeight,cx=r.x+r.w/2,cy=r.y+r.h/2,ww=Math.max(r.w*1.06,10),hh=Math.max(r.h*1.06,10),s=Math.min(vw/ww,vh*0.94/hh);world.style.setProperty('--dur',(dur||1.1)+'s');world.style.transform=`translate(${vw/2-cx*s}px,${vh/2-cy*s}px) scale(${s})`}
   function union(a,b){const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return{x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y}}
-  function fly(r){clearTimeout(timer);const far=cur&&(Math.abs((cur.x+cur.w/2)-(r.x+r.w/2))>3000||Math.abs((cur.y+cur.h/2)-(r.y+r.h/2))>1800);if(far&&!matchMedia('(prefers-reduced-motion: reduce)').matches){place(union(cur,r),.7);timer=setTimeout(()=>place(r,.9),720)}else place(r,1.1);cur=r}
+  function fly(r){clearTimeout(timer);const far=cur&&(Math.abs((cur.x+cur.w/2)-(r.x+r.w/2))>3000||Math.abs((cur.y+cur.h/2)-(r.y+r.h/2))>1800);if(far&&!matchMedia('(prefers-reduced-motion: reduce)').matches){place(union(cur,r),1.8);timer=setTimeout(()=>place(r,2.0),2300)}else place(r,1.9);cur=r}
   function render(animate=true){
     world.classList.toggle('anim',animate);const s=steps[i],shown=new Set(),all=overview||s.showAll;
     for(let k=0;k<=i;k++)(steps[k].show||[]).forEach(id=>shown.add(id));
